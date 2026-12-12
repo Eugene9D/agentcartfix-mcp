@@ -1,6 +1,7 @@
 # agentcartfix-mcp - Official MCP Server & Chrome X-Ray for Shopify AI-Shopping Readiness
 
 [![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-com.agentcartfix%2Fagentcartfix-4875ff)](https://registry.modelcontextprotocol.io/v0.1/servers?search=agentcartfix)
+[![agentcartfix-mcp MCP server](https://glama.ai/mcp/servers/Eugene9D/agentcartfix-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Eugene9D/agentcartfix-mcp)
 [![Live Endpoint](https://img.shields.io/badge/Streamable_HTTP-agentcartfix.com%2Fmcp-20c997)](https://agentcartfix.com/mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -56,6 +57,15 @@ Audit a list of agency client domains directly inside Google Sheets without an A
 ## Chrome Extension (Manifest V3)
 
 Download `agentcartfix-chrome-xray-v1.0.0.zip` from [Releases](https://github.com/Eugene9D/agentcartfix-mcp/releases/latest) or load `./chrome-extension` unpacked in `chrome://extensions` to X-ray any Shopify product page in 1 click.
+
+
+## Glama MCP Directory & Online Inspector
+
+[![agentcartfix-mcp MCP server](https://glama.ai/mcp/servers/Eugene9D/agentcartfix-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Eugene9D/agentcartfix-mcp)
+
+Browse **AgentCartFix** on Glama ([MCP Server Listing](https://glama.ai/mcp/servers/Eugene9D/agentcartfix-mcp) | [Remote Connector Listing](https://glama.ai/mcp/connectors/com.agentcartfix/agentcartfix)) where you can:
+- Inspect every tool schema, safety annotation, and live quality score before installing.
+- Test the live server online in your browser using the [Glama MCP Inspector](https://glama.ai/mcp/inspector).
 
 ## License
 
