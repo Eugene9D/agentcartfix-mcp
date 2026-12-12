@@ -1,0 +1,63 @@
+{
+  "name": "AgentCartFix",
+  "operator": "Play Rockets LLC",
+  "description": "Passive AI-shopping readiness audit for public Shopify/DTC storefronts plus deterministic schema.org Product JSON-LD validation. Every result is an Ed25519-signed receipt. Full-catalog scans are paid per call over HTTP 402 (0.40 USDC on Base) or with an API key.",
+  "homepage": "https://agentcartfix.com/",
+  "resource": {
+    "method": "POST",
+    "url": "https://agentcartfix.com/v1/scan",
+    "content_type": "application/json",
+    "request_example": {
+      "domain": "yourstore.com",
+      "full": true
+    },
+    "response": "Ed25519-signed JSON receipt (verify with the key at /.well-known/playrockets-signing-key.json)"
+  },
+  "payment": {
+    "protocol": "x402/1.0",
+    "status_code": 402,
+    "price": "0.40",
+    "asset": "USDC",
+    "verified_network": {
+      "network": "base-mainnet",
+      "chain_id": 8453,
+      "asset_contract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+    },
+    "listed_networks": [
+      "base-mainnet",
+      "solana-mainnet"
+    ],
+    "pay_to": "returned live in the HTTP 402 challenge body (pay_to); null while the treasury wallet is not configured",
+    "proof": {
+      "header": "X-Payment-TxHash",
+      "alternates": [
+        "X-Payment-Proof",
+        "X-PAYMENT"
+      ],
+      "format": "0x-prefixed 64-hex Base transaction hash of the USDC transfer to pay_to",
+      "replay_protection": "each transaction hash is accepted once"
+    },
+    "note": "On-chain proof verification on /v1/scan is Base mainnet USDC. Pay only to the pay_to address returned by a fresh challenge.",
+    "fiat_alternative": "https://agentcartfix.com/v1/checkout/fix-pack (Stripe, $39 authorized and captured only when validation passes 100%)"
+  },
+  "free_tier": {
+    "method": "POST",
+    "url": "https://agentcartfix.com/v1/scan",
+    "body": {
+      "domain": "yourstore.com"
+    },
+    "returns": "score, components and top 3 failing SKUs"
+  },
+  "mcp": {
+    "url": "https://agentcartfix.com/mcp",
+    "tools": [
+      "audit_store_agent_readiness",
+      "validate_product_schema"
+    ]
+  },
+  "discovery": {
+    "agent_card": "https://agentcartfix.com/.well-known/agent.json",
+    "llms_txt": "https://agentcartfix.com/llms.txt",
+    "sitemap": "https://agentcartfix.com/sitemap.xml"
+  }
+}

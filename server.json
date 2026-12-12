@@ -1,0 +1,53 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Eugene9D/agentcartfix",
+  "title": "AgentCartFix",
+  "description": "Shopify AI-shopping readiness audits and Product JSON-LD validation with Ed25519-signed receipts.",
+  "version": "1.0.0",
+  "websiteUrl": "https://agentcartfix.com",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://agentcartfix.com/mcp",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "description": "Optional closed-loop API key for full-catalog scans. Free tools need no key.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "X-Payment-Proof",
+          "description": "Optional x402 proof: Base USDC transaction hash for a paid full-catalog scan (0.40 USDC).",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "agentcartfix-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "PLAYROCKETS_API_KEY",
+          "description": "Optional closed-loop API key, forwarded as X-API-Key.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "X_PAYMENT_PROOF",
+          "description": "Optional x402 Base USDC transaction hash, forwarded as X-Payment-Proof.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

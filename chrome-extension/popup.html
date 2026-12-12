@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentCartFix X-Ray</title>
+  <style>
+    :root {
+      --bg: #111214;
+      --panel: #18191c;
+      --line: #2a2c31;
+      --text: #ecedee;
+      --muted: #8b8f98;
+      --signal: #ff4f00;
+      --ok: #2bd576;
+      --warn: #ffb020;
+      --bad: #ff3b30;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--text); font: 12px/1.45 var(--sans); }
+    body { width: 420px; min-height: 220px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    .brand { font-weight: 700; letter-spacing: -0.01em; font-size: 14px; }
+    .brand b { color: var(--signal); }
+    .tag { font: 10px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    main { padding: 12px 14px 4px; }
+    .host { font: 11px var(--mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .verdict { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 10px 0; }
+    .cell { background: var(--panel); padding: 10px 10px 8px; }
+    .cell .k { font: 10px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .cell .v { font: 700 26px/1.1 var(--sans); letter-spacing: -0.02em; margin-top: 4px; }
+    .v.ok { color: var(--ok); } .v.bad { color: var(--bad); } .v.na { color: var(--muted); }
+    .src { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .chip { font: 10px var(--mono); padding: 2px 6px; border: 1px solid var(--line); color: var(--muted); text-transform: uppercase; }
+    .chip.on { color: var(--text); border-color: #3a3d44; }
+    .chip.on::before { content: ""; display: inline-block; width: 6px; height: 6px; background: var(--ok); margin-right: 5px; vertical-align: 1px; }
+    .chip.off::before { content: ""; display: inline-block; width: 6px; height: 6px; background: var(--bad); margin-right: 5px; vertical-align: 1px; }
+    h2 { font: 10px var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 12px 0 6px; font-weight: 400; }
+    table { width: 100%; border-collapse: collapse; font: 11px var(--mono); }
+    th { text-align: left; font-weight: 400; color: var(--muted); border-bottom: 1px solid var(--line); padding: 4px 4px; text-transform: uppercase; font-size: 9px; letter-spacing: 0.06em; }
+    td { border-bottom: 1px solid var(--line); padding: 5px 4px; vertical-align: top; }
+    td.name { max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--sans); }
+    .s-ok { color: var(--ok); } .s-mismatch, .s-invalid { color: var(--bad); font-weight: 700; } .s-missing, .s-unpaired, .s-barcode_invalid { color: var(--warn); } .s-na { color: var(--muted); }
+    .tablewrap { max-height: 220px; overflow-y: auto; border-top: 1px solid var(--line); }
+    ul.findings { list-style: none; margin: 0; padding: 0; }
+    ul.findings li { padding: 6px 0 6px 10px; border-left: 2px solid var(--line); margin-bottom: 4px; }
+    li.sev-critical { border-left-color: var(--bad) !important; }
+    li.sev-high { border-left-color: var(--signal) !important; }
+    li.sev-medium { border-left-color: var(--warn) !important; }
+    li code { font: 10px var(--mono); color: var(--muted); display: block; }
+    .actions { display: grid; gap: 6px; padding: 12px 14px 14px; border-top: 1px solid var(--line); margin-top: 10px; }
+    button { all: unset; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 9px 11px; border: 1px solid var(--line); background: var(--panel); font: 600 12px var(--sans); color: var(--text); }
+    button:hover, button:focus-visible { border-color: var(--signal); outline: none; }
+    button.primary { background: var(--signal); border-color: var(--signal); color: #111214; }
+    button.primary:hover { background: #ff6a26; }
+    button span.arrow { font-family: var(--mono); }
+    .state { padding: 28px 14px; color: var(--muted); font: 11px var(--mono); text-align: center; }
+    .note { font-size: 10px; color: var(--muted); margin: 6px 0 0; }
+    footer { padding: 0 14px 12px; font: 9px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; display: flex; justify-content: space-between; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">AgentCart<b>Fix</b> X-Ray</div>
+    <div class="tag" id="elapsed">v1.0.0</div>
+  </header>
+
+  <div class="state" id="state">Scanning page structured data...</div>
+
+  <main id="report" class="hidden">
+    <div class="host" id="host"></div>
+    <div class="verdict">
+      <div class="cell"><div class="k">Price</div><div class="v" id="c-price">-</div></div>
+      <div class="cell"><div class="k">Stock</div><div class="v" id="c-stock">-</div></div>
+      <div class="cell"><div class="k">GTIN</div><div class="v" id="c-gtin">-</div></div>
+    </div>
+    <div class="src" id="sources"></div>
+
+    <section id="variants-section" class="hidden">
+      <h2 id="variants-title">Variant truth vs JSON-LD</h2>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Variant</th><th>Price live / LD</th><th>Stock live / LD</th><th>GTIN</th></tr></thead>
+          <tbody id="variants"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="findings-title">Findings</h2>
+      <ul class="findings" id="findings"></ul>
+    </section>
+  </main>
+
+  <div class="actions">
+    <button class="primary" id="btn-audit" type="button">Open Full Store Audit on AgentCartFix.com <span class="arrow">-&gt;</span></button>
+    <button id="btn-reconcile" type="button">Reconcile Merchant Center CSV <span class="arrow">-&gt;</span></button>
+    <button id="btn-ticket" type="button">Mint 2-Variant Agency Support Ticket <span class="arrow">-&gt;</span></button>
+  </div>
+  <footer><span>Runs locally. Nothing is uploaded.</span><span>Play Rockets LLC</span></footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

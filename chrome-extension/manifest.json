@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "AgentCartFix X-Ray: Shopify Price & Schema Checker",
+  "short_name": "AgentCartFix",
+  "version": "1.0.0",
+  "description": "1-click X-ray of any product page: JSON-LD vs live Shopify variant price, stock and GTIN mismatches that break Merchant Center.",
+  "author": "Play Rockets LLC",
+  "homepage_url": "https://agentcartfix.com/?utm_source=chrome_ext",
+  "minimum_chrome_version": "102",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_title": "X-ray this product page",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

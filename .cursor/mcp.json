@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "agentcartfix": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:Eugene9D/agentcartfix-mcp"
+      ]
+    }
+  }
+}
