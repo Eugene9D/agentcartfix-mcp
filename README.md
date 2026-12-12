@@ -70,3 +70,9 @@ Browse **AgentCartFix** on Glama ([MCP Server Listing](https://glama.ai/mcp/serv
 ## License
 
 MIT - Operated by Play Rockets LLC, San Francisco, CA (`support@agentcartfix.com`).
+
+
+## New: 2026 Top-100 Shopify & DTC Public Agent-Readiness Leaderboard + Feed Agency Diagnostics
+- **Top-100 Shopify & DTC Storefront Telemetry Index:** https://agentcartfix.com/leaderboard (`31.0%` missing 1:1 per-variant JSON-LD Offer parity; `8.0%` stripping `Product` JSON-LD on headless/regional redirect)
+- **Shopify Feed & GMC Agency Portal ($149 Multi-Variant Discrepancy Diagnostic / $499 10-Store Portfolio):** https://agentcartfix.com/agency
+- **240-Permutation GMC TSV x Shopify CSV Variant Reconciler:** https://agentcartfix.com/reconcile
